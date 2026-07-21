@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenity Voice AI | Premium Audio Synthesizer</title>
+    
+    <!-- Puter.js for AI Backend -->
+    <script src="https://js.puter.com/v2/"></script>
+    
+    <!-- Tailwind CSS for Premium Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts for English and Bangla -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+Bengali:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Configuration for Custom Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Bengali', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6', // Calming Teal
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            900: '#134e4a',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.5s ease-out',
+                        'spin-slow': 'spin 2s linear infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar for a polished look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Glassmorphism utility */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-100 via-brand-50 to-slate-200 min-h-screen text-slate-800 font-sans selection:bg-brand-500 selection:text-white flex items-center justify-center p-4 sm:p-8">
+
+    <main class="w-full max-w-3xl glass-card rounded-3xl shadow-2xl overflow-hidden animate-fade-in-up">
+        
+        <!-- Header Section -->
+        <header class="bg-white/50 border-b border-slate-200/50 p-6 sm:px-10 text-center relative">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-100 via-brand-500 to-brand-100"></div>
+            <h1 class="text-3xl font-semibold tracking-tight text-slate-900 mb-2">Serenity Voice AI</h1>
+            <p class="text-slate-500 text-sm font-medium">Bilingual Text-to-Speech Engine • Powered by ElevenLabs</p>
+        </header>
+
+        <div class="p-6 sm:p-10 space-y-8">
+            
+            <!-- Configuration Panel (Model & Voice) -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Model Selection -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-slate-700">AI Model</label>
+                    <select id="model-select" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-shadow appearance-none text-sm text-slate-700">
+                        <option value="eleven_multilingual_v2">Multilingual v2 (Bangla & English)</option>
+                        <option value="eleven_turbo_v2_5">Turbo v2.5 (English Only - Faster)</option>
+                    </select>
+                </div>
+
+                <!-- Voice Selection -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-slate-700">Voice Selection</label>
+                    <select id="voice-select" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-shadow appearance-none text-sm text-slate-700">
+                        <optgroup label="Adult Voices (Bengali & English)">
+                            <option value="21m00Tcm4TlvDq8ikWAM">Rachel (Calm Female, Great for Bangla)</option>
+                            <option value="ErXwobaYiN019PkySvjV">Antoni (Warm Male, Great for Bangla)</option>
+                            <option value="EXAVITQu4vr4xnSDxMaL">Bella (Soft Female, Highly Emotional)</option>
+                            <option value="29vD33N1CtxCmqQRPOAB">Drew (News/Documentary Male)</option>
+                        </optgroup>
+                        <optgroup label="Kids Voices (Bengali & English)">
+                            <option value="jBpfuIE2acCO8z3wKNLl">Gigi (Young Girl, Cheerful & Sweet)</option>
+                            <option value="yoZ06aMxZJJ28mfd3POQ">Sam (Young Boy, Clear & Playful)</option>
+                        </optgroup>
+                        <option value="custom" class="font-bold text-brand-700">✨ Use Custom Voice / Clone Voice</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Custom Voice ID & Upload Input -->
+            <div id="custom-voice-container" class="hidden animate-fade-in-up space-y-4 bg-brand-50/50 p-4 rounded-xl border border-brand-100">
+                
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-slate-700">Custom ElevenLabs Voice ID</label>
+                    <input type="text" id="custom-voice-id" placeholder="Paste Voice ID (e.g., 21m00Tcm4TlvDq8ikWAM)" class="w-full bg-white border border-brand-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-shadow text-sm placeholder-slate-400">
+                </div>
+
+                <div class="relative border-t border-brand-200/60 pt-4 mt-2">
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Voice Cloning (Upload Audio)</label>
+                    <div id="voice-upload-box" class="border-2 border-dashed border-brand-300 rounded-xl p-6 text-center hover:bg-white transition-colors cursor-pointer group">
+                        <svg class="mx-auto h-8 w-8 text-brand-400 group-hover:text-brand-600 transition-colors mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                        </svg>
+                        <p class="text-sm text-slate-600 font-medium">Upload voice sample (.mp3, .wav)</p>
+                        <p class="text-xs text-slate-500 mt-1">For security, third-party apps cannot clone voices directly. Please upload your audio file to your <a href="https://elevenlabs.io/voice-cloning" target="_blank" class="text-brand-600 underline" onclick="event.stopPropagation()">ElevenLabs Voice Lab</a>, then paste the generated Voice ID in the box above.</p>
+                        <input type="file" class="hidden" id="voice-upload" accept="audio/*">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text Input Area -->
+            <section class="space-y-3">
+                <div class="flex justify-between items-end">
+                    <label class="block text-sm font-medium text-slate-700">Your Script</label>
+                    <button id="clear-btn" class="text-xs text-slate-500 hover:text-red-500 transition-colors font-medium">Clear Text</button>
+                </div>
+                
+                <div class="relative">
+                    <textarea id="text-input" rows="6" placeholder="Enter your text here in English or Bangla (বাংলা)...&#10;&#10;💡 Tip for Bangla: Use punctuation like Dari (।), commas (,), and exclamation marks (!) to control the emotion, pauses, and pacing of the voice." class="w-full bg-white border border-slate-300 rounded-xl p-4 outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-shadow text-base resize-y leading-relaxed text-slate-800"></textarea>
+                    
+                    <!-- Character Counter -->
+                    <div class="absolute bottom-3 right-4">
+                        <span id="char-count" class="text-xs font-medium text-slate-400 bg-white px-2 py-1 rounded-md shadow-sm border border-slate-100">0 chars</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Area -->
+            <section class="flex flex-col sm:flex-row gap-4 items-center">
+                <button id="generate-btn" class="w-full sm:w-auto flex-1 bg-brand-600 hover:bg-brand-700 text-white font-medium py-3.5 px-6 rounded-xl shadow-lg shadow-brand-500/30 hover:shadow-brand-500/50 transition-all duration-200 flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:shadow-brand-500/30">
+                    <!-- Icon: Play/Generate -->
+                    <svg id="btn-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:scale-110 transition-transform"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    
+                    <!-- Icon: Loading Spinner (Hidden by default) -->
+                    <svg id="loading-icon" class="hidden animate-spin-slow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>
+                    
+                    <span id="btn-text">Generate Audio</span>
+                </button>
+            </section>
+
+            <!-- Status Message -->
+            <div id="status-container" class="hidden rounded-xl p-4 text-sm font-medium text-center transition-all"></div>
+
+            <!-- Output Player Area (Hidden by default) -->
+            <section id="result-container" class="hidden bg-slate-100/50 rounded-2xl p-6 border border-slate-200 animate-fade-in-up space-y-5">
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                    <span class="text-sm font-semibold text-slate-700">Audio Ready</span>
+                </div>
+                
+                <!-- Native Audio Player -->
+                <audio id="audio-player" controls class="w-full h-12 rounded-lg outline-none"></audio>
+                
+                <!-- Download Action -->
+                <div class="flex justify-end">
+                    <a id="download-btn" href="#" download="serenity-audio.mp3" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium py-2.5 px-5 rounded-lg transition-colors shadow-md hover:shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Download MP3
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // DOM Elements
+            const textInput = document.getElementById('text-input');
+            const charCount = document.getElementById('char-count');
+            const clearBtn = document.getElementById('clear-btn');
+            
+            const voiceSelect = document.getElementById('voice-select');
+            const customVoiceContainer = document.getElementById('custom-voice-container');
+            const customVoiceIdInput = document.getElementById('custom-voice-id');
+            const modelSelect = document.getElementById('model-select');
+            
+            // Upload Box Logic
+            const voiceUploadBox = document.getElementById('voice-upload-box');
+            if (voiceUploadBox) {
+                voiceUploadBox.addEventListener('click', () => {
+                    alert("Voice Cloning Notice:\n\nTo protect people's voices, instant cloning requires you to upload your audio file directly inside your ElevenLabs account.\n\n1. Go to ElevenLabs Voice Lab.\n2. Upload your .mp3 file.\n3. Copy the 'Voice ID' they give you.\n4. Paste it into the box above!");
+                });
+            }
+
+            const generateBtn = document.getElementById('generate-btn');
+            const btnText = document.getElementById('btn-text');
+            const btnIcon = document.getElementById('btn-icon');
+            const loadingIcon = document.getElementById('loading-icon');
+            
+            const statusContainer = document.getElementById('status-container');
+            const resultContainer = document.getElementById('result-container');
+            const audioPlayer = document.getElementById('audio-player');
+            const downloadBtn = document.getElementById('download-btn');
+
+            // 1. Feature: Character Counter
+            textInput.addEventListener('input', () => {
+                const length = textInput.value.length;
+                charCount.textContent = `${length} chars`;
+                // Optional: Highlight if text is extremely long (over 10,000 for standard free tier)
+                charCount.className = length > 9000 
+                    ? 'text-xs font-medium text-red-500 bg-red-50 px-2 py-1 rounded-md shadow-sm border border-red-100'
+                    : 'text-xs font-medium text-slate-400 bg-white px-2 py-1 rounded-md shadow-sm border border-slate-100';
+            });
+
+            // 2. Feature: Clear Text Button
+            clearBtn.addEventListener('click', () => {
+                textInput.value = '';
+                textInput.dispatchEvent(new Event('input')); // Trigger char count update
+                textInput.focus();
+                
+                // Hide results if clearing
+                resultContainer.classList.add('hidden');
+                statusContainer.classList.add('hidden');
+            });
+
+            // 3. Feature: Custom Voice Toggle Logic
+            voiceSelect.addEventListener('change', (e) => {
+                if (e.target.value === 'custom') {
+                    customVoiceContainer.classList.remove('hidden');
+                    customVoiceIdInput.focus();
+                } else {
+                    customVoiceContainer.classList.add('hidden');
+                }
+            });
+
+            // Helper: Show Status Messages
+            const showStatus = (message, type) => {
+                statusContainer.textContent = message;
+                statusContainer.className = `rounded-xl p-3 text-sm font-medium text-center transition-all animate-fade-in-up mt-4 block border`;
+                
+                if (type === 'error') {
+                    statusContainer.classList.add('bg-red-50', 'text-red-600', 'border-red-200');
+                } else if (type === 'loading') {
+                    statusContainer.classList.add('bg-slate-50', 'text-slate-600', 'border-slate-200');
+                } else if (type === 'success') {
+                    statusContainer.classList.add('bg-brand-50', 'text-brand-700', 'border-brand-200');
+                }
+            };
+
+            // 4. Core Feature: Generate Audio Logic
+            generateBtn.addEventListener('click', async () => {
+                const text = textInput.value.trim();
+                const isCustomVoice = voiceSelect.value === 'custom';
+                const finalVoiceId = isCustomVoice ? customVoiceIdInput.value.trim() : voiceSelect.value;
+                const finalModel = modelSelect.value;
+
+                // Validation
+                if (!text) {
+                    showStatus('Please enter some text in English or Bangla.', 'error');
+                    textInput.focus();
+                    return;
+                }
+                if (isCustomVoice && !finalVoiceId) {
+                    showStatus('Please enter a valid Custom Voice ID.', 'error');
+                    customVoiceIdInput.focus();
+                    return;
+                }
+
+                // Setup Loading State
+                generateBtn.disabled = true;
+                btnText.textContent = "Processing...";
+                btnIcon.classList.add('hidden');
+                loadingIcon.classList.remove('hidden');
+                resultContainer.classList.add('hidden'); // Hide old results
+                
+                showStatus('Connecting to AI backend... (Puter may ask you to sign in)', 'loading');
+
+                try {
+                    // Make the Puter.js API Call
+                    const generatedAudioElement = await puter.ai.txt2speech(text, { 
+                        provider: "elevenlabs", 
+                        voice: finalVoiceId,
+                        model: finalModel 
+                    });
+                    
+                    // Extract the audio source (Blob URL) from Puter's returned element
+                    const audioSrc = generatedAudioElement.src;
+
+                    // Update UI Player and Download Link
+                    audioPlayer.src = audioSrc;
+                    downloadBtn.href = audioSrc;
+                    
+                    // Show success
+                    statusContainer.classList.add('hidden'); // Hide status
+                    resultContainer.classList.remove('hidden'); // Show player block
+                    
+                    // Optional: Autoplay
+                    // audioPlayer.play().catch(e => console.log("Autoplay prevented by browser"));
+
+                } catch (error) {
+                    console.error("Generation Error:", error);
+                    showStatus(`Error: ${error.message || "Failed to generate audio. Please check your internet connection."}`, 'error');
+                } finally {
+                    // Reset Button State
+                    generateBtn.disabled = false;
+                    btnText.textContent = "Generate Audio";
+                    btnIcon.classList.remove('hidden');
+                    loadingIcon.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
